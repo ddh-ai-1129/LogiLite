@@ -1,0 +1,26 @@
+# ── 构建产物 ─────────────────────────────────────────
+/dist/
+/output/
+/release/
+/bin/
+/obj/
+
+# 编译出来的探针 / 小工具（源码在 diag/ tools/ 里）
+/diag/*.exe
+/tools/*.exe
+
+# 图标生成器顺带写的预览图
+icon-preview.png
+
+# ── 运行期文件 ───────────────────────────────────────
+*.log
+LogiLite.ini
+LogiLite-report-*.txt
+
+# ── 编辑器 / 系统 ────────────────────────────────────
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

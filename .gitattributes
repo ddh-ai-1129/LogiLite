@@ -1,0 +1,20 @@
+* text=auto
+
+# Windows 工程：保留 CRLF，避免 bat/iss 在别人机器上跑不起来
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.iss  text eol=crlf
+*.isl  text eol=crlf
+*.cs   text eol=crlf
+*.ps1  text eol=crlf
+*.csproj text eol=crlf
+
+# 文档统一 LF
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# 二进制
+*.png  binary
+*.ico  binary
+*.exe  binary
