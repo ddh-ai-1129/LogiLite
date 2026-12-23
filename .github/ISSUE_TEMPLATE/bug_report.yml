@@ -1,0 +1,41 @@
+name: 问题反馈
+description: 报告 Bug、兼容性问题或异常行为
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        方便的话请先运行 `LogiLite.exe -report`：它会在 exe 同目录生成 `LogiLite-report-日期-时间.txt`，
+        里面是设备 / HID 状态快照（不含隐私），贴进来能省很多来回。
+  - type: input
+    id: device
+    attributes:
+      label: 鼠标型号 / 接收器 PID
+      placeholder: '例如 G PRO X Wireless + C547，或 PRO X 2（WPID 40A9）'
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 期望什么，实际什么；能不能稳定复现
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 诊断报告 / 日志
+      description: '`LogiLite.exe -report` 的文本，或 `LogiLite.log` 里相关的那几行'
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: LogiLite 版本
+      placeholder: '1.30'
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已经退出 G HUB（它会抢 HID++ 应答，也会把 DPI 改回去）
+        - label: 只开了一个 LogiLite 进程
