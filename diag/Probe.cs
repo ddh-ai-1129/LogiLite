@@ -1,4 +1,4 @@
-﻿// LogiLite 诊断探针（控制台）：把 HID 枚举、绑定决策、原始应答全部摊开
+// LogiLite 诊断探针（控制台）：把 HID 枚举、绑定决策、原始应答全部摊开
 // 编译：csc /nologo /target:exe /main:Probe.Entry /out:diag\Probe.exe Probe.cs ..\LogiLite.cs /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll
 using System;
 using System.Collections.Generic;
