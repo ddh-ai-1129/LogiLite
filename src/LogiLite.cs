@@ -21,8 +21,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("代浩")]
 [assembly: AssemblyDescription("罗技鼠标轻量电量 / DPI 工具，常驻托盘显示电量")]
 [assembly: AssemblyCopyright("© 2026 代浩")]
-[assembly: AssemblyVersion("1.30.0.0")]
-[assembly: AssemblyFileVersion("1.30.0.0")]
+[assembly: AssemblyVersion("1.31.0.0")]
+[assembly: AssemblyFileVersion("1.31.0.0")]
 
 namespace LogiLite
 {
@@ -2499,18 +2499,43 @@ namespace LogiLite
             RepairAutoStart();
         }
 
+        /// <summary>当前进程是不是主程序（LogiLite.exe）本身 —— 不是自检探针（Probe.exe）、也不是别的什么。</summary>
+        private static bool IsMainAppExe()
+        {
+            try
+            {
+                return string.Equals(Path.GetFileName(Application.ExecutablePath), "LogiLite.exe",
+                    StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+
         /// <summary>exe 被挪过位置后，启动文件夹里的快捷方式会指向旧的死路径 —— 启动时悄悄修正。</summary>
         private void RepairAutoStart()
         {
             try
             {
+                // 自检探针（Probe.exe）也会构造 MainForm 做界面测试，如果不拦住，它会把自己的路径
+                // 当成「新位置」写进开机自启 —— 实测把自启指成过 Probe.exe，导致下次开机根本没自启。
+                if (!IsMainAppExe()) return;
+
                 string lnk = StartupShortcut();
                 if (!File.Exists(lnk)) return;
                 string target = ReadShortcutTarget(lnk);
                 if (string.IsNullOrEmpty(target)) return;
-                if (string.Equals(target.Trim('"'), Application.ExecutablePath, StringComparison.OrdinalIgnoreCase)) return;
+                string t = target.Trim('"');
+                if (string.Equals(t, Application.ExecutablePath, StringComparison.OrdinalIgnoreCase)) return;
+
+                // 旧目标还算数的情况：文件在、而且确实是 LogiLite.exe（可能是装/解压在别处的正版副本）
+                //   → 别动它（用户自己选的位置）。
+                // 文件不在了（换了目录 / 被删了）→ 修。
+                // 文件在但根本不是 LogiLite.exe（历史上被 Probe.exe 写坏过）→ 也修。
+                bool stillValidTarget = File.Exists(t) &&
+                    string.Equals(Path.GetFileName(t), "LogiLite.exe", StringComparison.OrdinalIgnoreCase);
+                if (stillValidTarget) return;
+
                 CreateShortcut(lnk, Application.ExecutablePath);
-                Log.Write("开机自启指向旧路径，已修正: " + target + " → " + Application.ExecutablePath);
+                Log.Write("开机自启指向旧路径，已修正: " + t + " → " + Application.ExecutablePath);
             }
             catch (Exception ex) { Log.Write("检查开机自启失败: " + ex.Message); }
         }
@@ -2846,6 +2871,11 @@ namespace LogiLite
         {
             try
             {
+                if (!IsMainAppExe())
+                {
+                    Log.Write("非主程序进程（" + Path.GetFileName(Application.ExecutablePath) + "）试图改开机自启，已忽略");
+                    return;
+                }
                 string lnk = StartupShortcut();
                 if (File.Exists(lnk))
                 {
@@ -2867,6 +2897,8 @@ namespace LogiLite
 
         private static void CreateShortcut(string lnkPath, string target)
         {
+            // 兜底：无论如何只有主程序自己能写开机自启（历史上被 Probe.exe 写坏过）
+            if (!IsMainAppExe()) throw new InvalidOperationException("只有 LogiLite.exe 本身可以写开机自启快捷方式");
             Type shellType = Type.GetTypeFromProgID("WScript.Shell");
             if (shellType == null) throw new InvalidOperationException("系统缺少 WScript.Shell，无法创建快捷方式");
             object shell = Activator.CreateInstance(shellType);
@@ -3076,7 +3108,7 @@ namespace LogiLite
             rateTimer.Tick += delegate { FinishRateMeasure(); };
 
             lblFoot = new Label();
-            lblFoot.Text = "LogiLite v1.30 · 托盘常驻";
+            lblFoot.Text = "LogiLite v1.31 · 托盘常驻";
             lblFoot.ForeColor = Color.FromArgb(0x5C, 0x64, 0x75);
             lblFoot.AutoSize = false;
             lblFoot.Location = new Point(20, 714);
