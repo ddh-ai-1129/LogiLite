@@ -130,8 +130,8 @@ installer\build.bat
 `push` 一个 `v*` tag 会自动触发 GitHub Actions 构建并生成 Release（见 `.github/workflows/build.yml`）：
 
 ```bat
-git tag v1.30
-git push origin v1.30
+git tag v1.31
+git push origin v1.31
 ```
 
 ## 项目结构
