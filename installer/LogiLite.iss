@@ -3,7 +3,7 @@
 ; 产物：dist\LogiLite-Setup-<版本>.exe
 
 #define AppName      "LogiLite"
-#define AppVersion   "1.30"
+#define AppVersion   "1.31"
 #define AppExe       "LogiLite.exe"
 #define AppPublisher "代浩"
 ; 仓库地址（会显示在「添加/删除程序」的链接里）
@@ -35,7 +35,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 CloseApplications=no
-VersionInfoVersion=1.30.0.0
+VersionInfoVersion=1.31.0.0
 VersionInfoProductName={#AppName}
 VersionInfoDescription={#AppName} 安装程序
 VersionInfoCompany={#AppPublisher}
